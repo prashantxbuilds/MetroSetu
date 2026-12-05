@@ -1,10 +1,38 @@
-const API_BASE_URL =
+const DEFAULT_API_BASE =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
+
+const STORAGE_KEY = "metrosetu_api_base_url";
+
+export function getApiBaseUrl() {
+  if (typeof window !== "undefined") {
+    const paramUrl = new URLSearchParams(window.location.search).get("api");
+    if (paramUrl) {
+      const cleaned = paramUrl.trim().replace(/\/$/, "");
+      if (cleaned) {
+        window.localStorage.setItem(STORAGE_KEY, cleaned);
+        return cleaned;
+      }
+    }
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved) return saved.trim().replace(/\/$/, "");
+  }
+  return DEFAULT_API_BASE;
+}
+
+export function setApiBaseUrl(url) {
+  if (typeof window === "undefined") return;
+  const cleaned = (url || "").trim().replace(/\/$/, "");
+  if (cleaned) {
+    window.localStorage.setItem(STORAGE_KEY, cleaned);
+  } else {
+    window.localStorage.removeItem(STORAGE_KEY);
+  }
+}
 
 const OSM_CACHE = new Map();
 
 export async function fetchStations() {
-  const response = await fetch(`${API_BASE_URL}/api/stations`, {
+  const response = await fetch(`${getApiBaseUrl()}/api/stations`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -28,7 +56,7 @@ export async function fetchRecommendation({
   mapPlace,
 }) {
   const destRef = destinationStation || station;
-  const response = await fetch(`${API_BASE_URL}/api/recommend`, {
+  const response = await fetch(`${getApiBaseUrl()}/api/recommend`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -55,7 +83,7 @@ export async function fetchRecommendation({
 }
 
 export async function resolvePlaceSuggestions({ query, station, language }) {
-  const response = await fetch(`${API_BASE_URL}/api/resolve-place`, {
+  const response = await fetch(`${getApiBaseUrl()}/api/resolve-place`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -83,7 +111,7 @@ export async function askCommuteAssistant({
   disruptions,
   history,
 }) {
-  const response = await fetch(`${API_BASE_URL}/api/assistant`, {
+  const response = await fetch(`${getApiBaseUrl()}/api/assistant`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

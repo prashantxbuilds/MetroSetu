@@ -53,7 +53,9 @@ Open `http://127.0.0.1:5173/`.
 ## Hosting on GitHub
 
 1. **Frontend (GitHub Pages):**
-   - A workflow is included at `.github/workflows/deploy-pages.yml`.
-   - In your GitHub repo settings: **Settings → Pages → Source: GitHub Actions**.
-   - Deploy the `backend/` Django API to a Python host (e.g., Render, Railway, or Fly.io) and set the GitHub repository variable `VITE_API_BASE_URL` (under **Settings → Secrets and variables → Actions → Variables**) to your live backend URL.
-2. **Note on Secrets:** `backend/.env` is excluded via `.gitignore` and never committed.
+   - Workflow: `.github/workflows/deploy-pages.yml` automatically runs backend Django tests, enables GitHub Pages, builds the Vite frontend, and deploys to `https://prashantxbuilds.github.io/MetroSetu/`.
+   - If Pages was not previously toggled on, the workflow uses `actions/configure-pages@v5` (`enablement: true`), or you can confirm **Settings → Pages → Source: GitHub Actions**.
+2. **Backend (Render / Railway / Python host):**
+   - A `render.yaml` Blueprint and `backend/Procfile` (`gunicorn`) are included for 1-click deployment of the Django API.
+   - Set `GEMINI_API_KEY` on your backend host, then either set the GitHub repository variable `VITE_API_BASE_URL` (under **Settings → Secrets and variables → Actions → Variables**) or paste your live backend URL directly in the frontend connection prompt / `?api=https://your-backend-url`.
+3. **Note on Secrets:** `backend/.env` is excluded via `.gitignore` and never committed.

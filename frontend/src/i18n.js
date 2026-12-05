@@ -161,6 +161,9 @@ export const TRANSLATIONS = {
     guideExits: "Exits & Accessibility",
     guideDestinations: "Mapped Landmarks",
     guideCrowd: "Crowd by Time of Day",
+    backendUrlLabel: "Backend API URL",
+    backendUrlPlaceholder: "https://your-django-api.onrender.com",
+    connectRetry: "Connect & Retry",
   },
   hi: {
     appName: "MetroSetu",
@@ -317,6 +320,9 @@ export const TRANSLATIONS = {
     guideExits: "एग्जिट और लिफ्ट",
     guideDestinations: "प्रमुख स्थान",
     guideCrowd: "समय के अनुसार भीड़",
+    backendUrlLabel: "बैकएंड API URL",
+    backendUrlPlaceholder: "https://your-django-api.onrender.com",
+    connectRetry: "कनेक्ट करें और पुनः प्रयास करें",
   },
   mr: {
     appName: "MetroSetu",
@@ -474,6 +480,9 @@ export const TRANSLATIONS = {
     guideExits: "एक्झिट आणि लिफ्ट",
     guideDestinations: "प्रमुख ठिकाणे",
     guideCrowd: "वेळेनुसार गर्दी",
+    backendUrlLabel: "बॅकएंड API URL",
+    backendUrlPlaceholder: "https://your-django-api.onrender.com",
+    connectRetry: "कनेक्ट करा आणि पुन्हा प्रयत्न करा",
   },
 };
 
