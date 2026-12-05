@@ -29,6 +29,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
 
@@ -49,3 +50,8 @@ USE_TZ = True
 CORS_ALLOW_ALL_ORIGINS = True
 
 TRANSIT_DATA_PATH = BASE_DIR / "data" / "transit.json"
+
+FRONTEND_DIST_DIR = BASE_DIR / "frontend_dist"
+if FRONTEND_DIST_DIR.exists():
+    WHITENOISE_ROOT = FRONTEND_DIST_DIR
+    WHITENOISE_INDEX_FILE = True

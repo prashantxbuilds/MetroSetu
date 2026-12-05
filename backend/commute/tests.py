@@ -17,6 +17,10 @@ class MetroSetuApiTests(SimpleTestCase):
         self.assertEqual(len(data["stations"]), 3)
         self.assertEqual(data["stations"][0]["name"], "Shivajinagar")
 
+    def test_root_index_returns_200(self):
+        resp = self.client.get("/")
+        self.assertEqual(resp.status_code, 200)
+
     @override_settings(GEMINI_API_KEY="")
     def test_recommend_fallback_without_api_key(self):
         with patch.dict("os.environ", {"GEMINI_API_KEY": ""}, clear=False):

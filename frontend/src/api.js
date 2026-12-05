@@ -1,5 +1,11 @@
+const ENV_API_BASE = import.meta.env.VITE_API_BASE_URL;
 const DEFAULT_API_BASE =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
+  ENV_API_BASE !== undefined
+    ? ENV_API_BASE.replace(/\/$/, "")
+    : typeof window !== "undefined" &&
+      !["127.0.0.1", "localhost"].includes(window.location.hostname)
+    ? ""
+    : "http://127.0.0.1:8000";
 
 const STORAGE_KEY = "metrosetu_api_base_url";
 
