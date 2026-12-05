@@ -1,0 +1,493 @@
+{
+  "line": "Line 1",
+  "data_note": "Simulated sample data for demonstration. Not real transit information.",
+  "time_bands": [
+    "morning_peak",
+    "midday",
+    "evening_peak",
+    "night"
+  ],
+  "stations": [
+    {
+      "id": "st1",
+      "name": "Shivajinagar",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "A",
+          "name": "Exit A - Bus Stand",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        },
+        {
+          "id": "B",
+          "name": "Exit B - College Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 5,
+            "p2": 3
+          }
+        },
+        {
+          "id": "C",
+          "name": "Exit C - Market Gate",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 6,
+            "p2": 6
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "College of Engineering",
+          "aliases": [
+            "COEP",
+            "college",
+            "engineering college",
+            "कॉलेज",
+            "इंजिनिअरिंग कॉलेज"
+          ],
+          "best_exit": "B",
+          "distance_km": 1.2
+        },
+        {
+          "id": "d2",
+          "name": "City Hospital",
+          "aliases": [
+            "hospital",
+            "अस्पताल",
+            "रुग्णालय",
+            "दवाखाना"
+          ],
+          "best_exit": "A",
+          "distance_km": 2.0
+        },
+        {
+          "id": "d3",
+          "name": "Shivaji Market",
+          "aliases": [
+            "market",
+            "bazaar",
+            "मार्केट",
+            "बाजार",
+            "मंडई"
+          ],
+          "best_exit": "C",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "A",
+          "mode": "auto_rickshaw",
+          "cost_inr": 40,
+          "time_min": 6,
+          "wait_min": 3,
+          "availability": "high"
+        },
+        {
+          "exit": "A",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 14,
+          "wait_min": 8,
+          "availability": "medium"
+        },
+        {
+          "exit": "A",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 22,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "B",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "B",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 15,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "C",
+          "mode": "auto_rickshaw",
+          "cost_inr": 25,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "C",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 9,
+          "wait_min": 10,
+          "availability": "low"
+        },
+        {
+          "exit": "C",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "A": {
+          "morning_peak": "high",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "B": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "C": {
+          "morning_peak": "medium",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      }
+    },
+    {
+      "id": "st2",
+      "name": "Civil Court",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "A",
+          "name": "Exit A - District Court Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 5
+          }
+        },
+        {
+          "id": "B",
+          "name": "Exit B - Bridge Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 6,
+            "p2": 3
+          }
+        },
+        {
+          "id": "C",
+          "name": "Exit C - Library Lane",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 5,
+            "p2": 6
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "District Court",
+          "aliases": [
+            "court",
+            "kacheri",
+            "कोर्ट",
+            "न्यायालय",
+            "कचेरी"
+          ],
+          "best_exit": "A",
+          "distance_km": 0.4
+        },
+        {
+          "id": "d2",
+          "name": "Central Library",
+          "aliases": [
+            "library",
+            "ग्रंथालय",
+            "वाचनालय",
+            "लायब्ररी"
+          ],
+          "best_exit": "C",
+          "distance_km": 1.0
+        },
+        {
+          "id": "d3",
+          "name": "Collector Office",
+          "aliases": [
+            "collector",
+            "office",
+            "कलेक्टर",
+            "कार्यालय",
+            "जिल्हाधिकारी कार्यालय"
+          ],
+          "best_exit": "B",
+          "distance_km": 1.6
+        }
+      ],
+      "transport": [
+        {
+          "exit": "A",
+          "mode": "auto_rickshaw",
+          "cost_inr": 20,
+          "time_min": 3,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "A",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 6,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "B",
+          "mode": "auto_rickshaw",
+          "cost_inr": 35,
+          "time_min": 6,
+          "wait_min": 5,
+          "availability": "medium"
+        },
+        {
+          "exit": "B",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 12,
+          "wait_min": 10,
+          "availability": "medium"
+        },
+        {
+          "exit": "B",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 18,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "C",
+          "mode": "auto_rickshaw",
+          "cost_inr": 25,
+          "time_min": 4,
+          "wait_min": 6,
+          "availability": "low"
+        },
+        {
+          "exit": "C",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 10,
+          "wait_min": 12,
+          "availability": "medium"
+        },
+        {
+          "exit": "C",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 13,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "A": {
+          "morning_peak": "high",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "B": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "C": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      }
+    },
+    {
+      "id": "st3",
+      "name": "Swargate",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Terminal (end of line)"
+        }
+      ],
+      "exits": [
+        {
+          "id": "A",
+          "name": "Exit A - Bus Terminal",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 3
+          }
+        },
+        {
+          "id": "B",
+          "name": "Exit B - Market Yard Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 7,
+            "p2": 6
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "ST Bus Terminal",
+          "aliases": [
+            "bus stand",
+            "bus terminal",
+            "ST",
+            "बस स्थानक",
+            "बस स्टँड",
+            "बस अड्डा"
+          ],
+          "best_exit": "A",
+          "distance_km": 0.3
+        },
+        {
+          "id": "d2",
+          "name": "Sinhagad Road Office Park",
+          "aliases": [
+            "office park",
+            "sinhagad road",
+            "office",
+            "ऑफिस",
+            "सिंहगड रोड"
+          ],
+          "best_exit": "B",
+          "distance_km": 3.5
+        },
+        {
+          "id": "d3",
+          "name": "Market Yard",
+          "aliases": [
+            "market yard",
+            "wholesale",
+            "मार्केट यार्ड",
+            "बाजार"
+          ],
+          "best_exit": "B",
+          "distance_km": 2.2
+        }
+      ],
+      "transport": [
+        {
+          "exit": "A",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 4,
+          "availability": "high"
+        },
+        {
+          "exit": "A",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 10,
+          "wait_min": 6,
+          "availability": "high"
+        },
+        {
+          "exit": "A",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "B",
+          "mode": "auto_rickshaw",
+          "cost_inr": 60,
+          "time_min": 11,
+          "wait_min": 5,
+          "availability": "medium"
+        },
+        {
+          "exit": "B",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 20,
+          "wait_min": 12,
+          "availability": "medium"
+        }
+      ],
+      "crowd": {
+        "A": {
+          "morning_peak": "high",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "medium"
+        },
+        "B": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      }
+    }
+  ]
+}
